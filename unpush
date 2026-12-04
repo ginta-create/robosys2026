@@ -19,7 +19,7 @@ def run_git_command(args):
     except subprocess.CalledProcessError:
         return ""
     except FileNotFoundError:
-        print("エラー: コマンドが見つかりません。")
+        print("エラー: コマンドが見つかりません。", file=sys.stderr)
         return ""
 
 def check_file_status(filename):
@@ -30,8 +30,8 @@ def check_file_status(filename):
 
     branch = run_git_command(['rev-parse', '--abbrev-ref', 'HEAD'])
     if not branch:
-        print("エラー: 現在のブランチを取得できません。")
-        return
+        print("エラー: 現在のブランチを取得できません。", file=sys.stderr)
+        sys.exit(1)
 
     remote_branch = f"origin/{branch}"
 
@@ -52,7 +52,13 @@ def check_file_status(filename):
             print(f"'{filename}' はGitに追跡されていません。")
 
 if __name__ == '__main__':
-    if len(sys.argv) > 1:
-        check_file_status(sys.argv[1])
-    else:
-        print("エラー: 引数にファイル名を指定してください。")
+
+    lines = sys.stdin.read().splitlines()
+    if not lines:
+        print("エラー: 引数または標準入力にファイル名を指定してください。", file=sys.stderr)
+        sys.exit(1)
+    
+    for line in lines:
+        filename = line.strip()
+        if filename:
+            check_file_status(filename)
