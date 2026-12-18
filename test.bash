@@ -39,3 +39,9 @@ out=$(printf "" | $CMD 2>&1)
 status=$?
 [ "$status" = 1 ] || ng "$LINENO"
 echo "$out" | grep -q "エラー: 標準入力にファイル名を指定してください。" || ng "$LINENO"
+
+echo "テスト5: 空白行のみ"
+out=$(printf "   \n\n" | $CMD 2>&1)
+status=$?
+[ "$status" = 1 ] || ng "$LINENO"
+echo "$out" | grep -q "エラー: 標準入力にファイル名を指定してください。" || ng "$LINENO"
