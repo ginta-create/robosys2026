@@ -36,10 +36,14 @@ def get_remote_branch():
 
     return remote_branch
 
-    remote_exists = run_git_command(['rev-parse', '--verify', remote_branch])
-    if not remote_exists:
-        print(f"リモートブランチ '{remote_branch}' が見つかりません。")
-        return
+def check_file_status(filename, remote_branch):
+    tracked = run_git_command(['ls-files', '--', filename])
+    if not tracked:
+        if not os.path.exists(filename):
+            print(f"エラー:ファイル'{filename}'が見つかりません。", file=sys.stderr)
+            return False
+        print(f"'{filename}'がGitに追跡されていません。")
+        return True
 
     unpushed_commits = run_git_command(['log', f'{remote_branch}..HEAD', '--', filename])
 
