@@ -33,3 +33,9 @@ status=$?
 echo "$out" | grep -q "GitHubにpush済みです。" || ng "$LINENO"
 echo "$out" | grep -q "Gitに追跡されていません。" || ng "$LINENO"
 rm -f "$TEMP_UNTRACKED"
+
+echo " テスト4: 標準入力が空"
+out=$(printf "" | $CMD 2>&1)
+status=$?
+[ "$status" = 1 ] || ng "$LINENO"
+echo "$out" | grep -q "エラー: 標準入力にファイル名を指定してください。" || ng "$LINENO"
