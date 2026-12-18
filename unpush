@@ -17,7 +17,7 @@ def run_git_command(args):
         )
         return result.stdout.strip()
     except subprocess.CalledProcessError:
-        return ""
+        return None
     except FileNotFoundError:
         print("エラー:git コマンドが見つかりません。", file=sys.stderr)
         sys.exit(1)
@@ -28,12 +28,13 @@ def get_remote_branch():
         print("エラー: 現在のブランチを取得できません。", file=sys.stderr)
         sys.exit(1)
 
-    branch = run_git_command(['rev-parse', '--abbrev-ref', 'HEAD'])
-    if not branch:
-        print("エラー: 現在のブランチを取得できません。", file=sys.stderr)
+    remote_branch = f"origin/{branch}"
+    remote_exists = run_git_command(['rev-parse', '--verify', remote_branch])
+    if not remote_exists:
+        print(f"エラー:リモートブランチ '{remote_branch}が見つかりません。", file=sys.stderr)
         sys.exit(1)
 
-    remote_branch = f"origin/{branch}"
+    return remote_branch
 
     remote_exists = run_git_command(['rev-parse', '--verify', remote_branch])
     if not remote_exists:
