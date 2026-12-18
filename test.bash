@@ -24,3 +24,12 @@ status=$?
 [ "$status" = 0 ] || ng "$LINENO"
 echo "$out" | grep -q "Gitに追跡されていません。" || ng "$LINENO"
 rm -f "$TEMP_UNTRACKED"
+
+echo "テスト3: 複数ファイルの同時入力"
+touch "$TEMP_UNTRACKED"
+out=$(printf "README.md\n%s\n" "$TEMP_UNTRACKED" | $CMD)
+status=$?
+[ "$status" = 0 ] || ng "$LINENO"
+echo "$out" | grep -q "GitHubにpush済みです。" || ng "$LINENO"
+echo "$out" | grep -q "Gitに追跡されていません。" || ng "$LINENO"
+rm -f "$TEMP_UNTRACKED"
