@@ -11,13 +11,13 @@ ng() {
 
 res=0
 
-echo "テスト1:push済みファイル"
+echo "テスト1: push済みファイル"
 out=$(echo "README.md" | $CMD)
 status=$?
 [ "$status" = 0 ] || ng "$LINENO"
 echo "$out" | grep -q "GitHubにpush済みです。" || ng "$LINENO"
 
-echo "テスト2:Gitに追跡されていないファイル"
+echo "テスト2: Gitに追跡されていないファイル"
 touch "$TEMP_UNTRACKED"
 out=$(echo "$TEMP_UNTRACKED" | $CMD)
 status=$?
@@ -25,7 +25,7 @@ status=$?
 echo "$out" | grep -q "Gitに追跡されていません。" || ng "$LINENO"
 rm -f "$TEMP_UNTRACKED"
 
-echo "テスト3:複数ファイルの同時入力"
+echo "テスト3: 複数ファイルの同時入力"
 touch "$TEMP_UNTRACKED"
 out=$(printf "README.md\n%s\n" "$TEMP_UNTRACKED" | $CMD)
 status=$?
@@ -34,19 +34,19 @@ echo "$out" | grep -q "GitHubにpush済みです。" || ng "$LINENO"
 echo "$out" | grep -q "Gitに追跡されていません。" || ng "$LINENO"
 rm -f "$TEMP_UNTRACKED"
 
-echo "テスト4:標準入力が空"
+echo "テスト4: 標準入力が空"
 out=$(printf "" | $CMD 2>&1)
 status=$?
 [ "$status" = 1 ] || ng "$LINENO"
 echo "$out" | grep -q "エラー: 標準入力にファイル名を指定してください。" || ng "$LINENO"
 
-echo "テスト5:空白行のみ"
+echo "テスト5: 空白行のみ"
 out=$(printf "   \n\n" | $CMD 2>&1)
 status=$?
 [ "$status" = 1 ] || ng "$LINENO"
 echo "$out" | grep -q "エラー: 標準入力にファイル名を指定してください。" || ng "$LINENO"
 
-echo "テスト6:存在しないファイル"
+echo "テスト6: 存在しないファイル"
 out=$(echo "not_exist_file_12345.txt" | $CMD 2>&1)
 status=$?
 [ "$status" = 1 ] || ng "$LINENO"
