@@ -10,7 +10,6 @@ ng() {
 }
 
 res=0
-
 TEMP_UNTRACKED="temp_untracked_test.txt"
 
 echo "テスト1: push済みファイル"
