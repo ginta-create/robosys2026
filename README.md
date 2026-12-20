@@ -24,13 +24,14 @@ chmod +x unpush
 ## 使用方法
 - 例　plusというファイルを確認したいとき
 ```bash
-$./unpush plus
-GitHubにpush済みです。
+$echo "plus" |./unpush
+'plus'はGitHubにpush済みです。
 ```
  
 ## 必要なソフトウェア
 - Python
   - テスト済みバージョン: 3.10〜3.14
+- Git
 
 ## テスト環境
 - Ubuntu 24.04 LTS
