@@ -16,14 +16,14 @@ echo "テスト1: push済みファイル"
 out=$(echo "README.md" | $CMD)
 status=$?
 [ "$status" = 0 ] || ng "$LINENO"
-echo "$out" | grep -q "GitHubにpush済みです。" || ng "$LINENO"
+echo "$out" | grep -Fxq "$(printf 'README.md\tPUSHED')" || ng "$LINENO"
 
 echo "テスト2: Gitに追跡されていないファイル"
 touch "$TEMP_UNTRACKED"
 out=$(echo "$TEMP_UNTRACKED" | $CMD)
 status=$?
 [ "$status" = 0 ] || ng "$LINENO"
-echo "$out" | grep -q "Gitに追跡されていません。" || ng "$LINENO"
+echo "$out" | grep -Fxq "$(printf '%s\tUNTRACKED' "$TEMP_UNTRACKED")" || ng "$LINENO"
 rm -f "$TEMP_UNTRACKED"
 
 echo "テスト3: 複数ファイルの同時入力"
@@ -31,8 +31,8 @@ touch "$TEMP_UNTRACKED"
 out=$(printf "README.md\n%s\n" "$TEMP_UNTRACKED" | $CMD)
 status=$?
 [ "$status" = 0 ] || ng "$LINENO"
-echo "$out" | grep -q "GitHubにpush済みです。" || ng "$LINENO"
-echo "$out" | grep -q "Gitに追跡されていません。" || ng "$LINENO"
+echo "$out" | grep -Fxq "$(printf 'README.md\tPUSHED')" || ng "$LINENO"
+echo "$out" | grep -Fxq "$(printf '%s\tUNTRACKED' "$TEMP_UNTRACKED")" || ng "$LINENO"
 rm -f "$TEMP_UNTRACKED"
 
 echo "テスト4: 標準入力が空"
