@@ -19,36 +19,52 @@ $ chmod +x unpush
 ```
 
 ## 使用方法
-- plusというファイルを確認したいとき
+- `README.md`を確認したいとき
 ```bash
-$ echo "plus" |./unpush
-'plus'はGitHubにpush済みです。
+$ echo "README.md" |./unpush
+'README.md' PUSHED
 ```
 
 - 複数ファイルをまとめて確認するとき
+
 ```bash
-$ tourch temp.txt
+$ touch temp.txt
 $ printf "README.md\ntemp.txt\n" | ./unpush
-'README.md'はGitHubにpush済みです。
-'temp.txtはGitに追跡されていません。
+README.md	PUSHED
+temp.txt	UNTRACKED
 $ rm temp.txt
 ```
- 
-- 存在しないファイル名をしてした場合
+
+- 出力をほかのコマンドに渡して絞り込むとき
+
+```bash
+$ touch temp.txt
+$ ls | ./unpush | grep 'UNTRACKED$' | cut -f1
+temp.txt
+$ rm temp.txt
+```
+
+- 存在しないファイル名を指定した場合
+
 ```bash
 $ echo "not_exist.txt" | ./unpush
 エラー: ファイル 'not_exist.txt' が見つかりません。
-$ echo$?
+$ echo $?
 1
 ```
 
-## 判定メッセージ
-| 状態 | 出力メッセージ |
-| :--- | :--- |
-| push 済み | `'<ファイル名>' はGitHubにpush済みです。` |
-| コミット済み・未 push | `'<ファイル名>' はコミットされていますが、まだGitHubにpushされていません。` |
-| 未コミットの変更あり | `'<ファイル名>' には未コミットの変更があります。` |
-| Git 未追跡 | `'<ファイル名>' はGitに追跡されていません。` |
+## 出力形式
+
+標準出力には、各ファイルごとに `<ファイル名>\t<状態>` の形式で1行ずつ出力します（`\t` はタブ文字）。
+
+| 状態 | 出力される状態コード | 出力例 |
+| :--- | :--- | :--- |
+| push済み | `PUSHED` | `README.md\tPUSHED` |
+| コミット済み・未push | `UNPUSHED` | `README.md\tUNPUSHED` |
+| 未コミットの変更あり | `UNCOMMITTED` | `README.md\tUNCOMMITTED` |
+| Git未追跡 | `UNTRACKED` | `temp.txt\tUNTRACKED` |
+
+エラー発生時は標準エラー出力へエラーメッセージを出力し、終了コード `1` で終了します。
 
 ## 必要なソフトウェア
 - Python
