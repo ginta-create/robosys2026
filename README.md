@@ -21,24 +21,24 @@ chmod +x unpush
 ## 使用方法
 - plusというファイルを確認したいとき
 ```bash
-$echo "plus" |./unpush
+$ echo "plus" |./unpush
 'plus'はGitHubにpush済みです。
 ```
 
 - 複数ファイルをまとめて確認するとき
 ```bash
-$tourch temp.txt
-$printf "README.md\ntemp.txt\n" | ./unpush
+$ tourch temp.txt
+$ printf "README.md\ntemp.txt\n" | ./unpush
 'README.md'はGitHubにpush済みです。
 'temp.txtはGitに追跡されていません。
-$rm temp.txt
+$ rm temp.txt
 ```
  
 - 存在しないファイル名をしてした場合
 ```bash
 $ echo "not_exist.txt" | ./unpush
 エラー: ファイル 'not_exist.txt' が見つかりません。
-$echo$?
+$ echo$?
 1
 ```
 
