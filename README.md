@@ -7,15 +7,15 @@
 ## 使用準備
 - リポジトリをクローン
 ```bash
-git clone https://github.com/ginta-create/robosys2026.git
+$ git clone https://github.com/ginta-create/robosys2026.git
 ```
 - ディレクトリをrobosys2026に移動
 ```bash
-cd robosys2026
+$ cd robosys2026
 ```
 - 実行権限をつける
 ```bash
-chmod +x unpush
+$ chmod +x unpush
 ```
 
 ## 使用方法
