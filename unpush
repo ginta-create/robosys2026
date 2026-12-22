@@ -43,12 +43,12 @@ def check_file_status(filename, remote_branch):
         if not os.path.exists(filename):
             print(f"エラー: ファイル '{filename}' が見つかりません。", file=sys.stderr)
             return False
-        print(f"'{filename}'\tUNCOMMIITTED")
+        print(f"{filename}\tUNCOMMIITTED")
         return True
 
     uncommitted = run_git_command(['status', '--porcelain', '--', filename])
     if uncommitted:
-        print(f"'{filename}'\tUNCOMMITTED")
+        print(f"{filename}\tUNCOMMITTED")
         return True
 
     unpushed_commits = run_git_command(['log', f'{remote_branch}..HEAD', '--', filename])
