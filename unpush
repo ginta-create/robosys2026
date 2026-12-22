@@ -43,7 +43,7 @@ def check_file_status(filename, remote_branch):
         if not os.path.exists(filename):
             print(f"エラー: ファイル '{filename}' が見つかりません。", file=sys.stderr)
             return False
-        print(f"{filename}\tUNCOMMIITTED")
+        print(f"{filename}\tUNTRACKED")
         return True
 
     uncommitted = run_git_command(['status', '--porcelain', '--', filename])
