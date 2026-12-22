@@ -6,6 +6,7 @@
 - まだコミットされていない。
 - コミット済みだがまだGitHubにプッシュされていない。
 - すでにGitHubにプッシュ済みである。
+- ファイルが存在していない。
 
 ## 使用準備
 - リポジトリをクローン
@@ -22,12 +23,23 @@ chmod +x unpush
 ```
 
 ## 使用方法
-- 例　plusというファイルを確認したいとき
+- plusというファイルを確認したいとき
 ```bash
 $echo "plus" |./unpush
 'plus'はGitHubにpush済みです。
 ```
+
+- 複数ファイルをまとめて確認するとき
+```bash
+$tourch temp.txt
+$printf "README.md\ntemp.txt\n" | ./unpush
+'README.md'はGitHubにpush済みです。
+'temp.txtはGitに追跡されていません。
+$rm temp.txt
+'''
  
+- 存在しないファイル名をしてした場合
+
 ## 必要なソフトウェア
 - Python
   - テスト済みバージョン: 3.10〜3.14
