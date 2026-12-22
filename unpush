@@ -43,19 +43,19 @@ def check_file_status(filename, remote_branch):
         if not os.path.exists(filename):
             print(f"エラー: ファイル '{filename}' が見つかりません。", file=sys.stderr)
             return False
-        print(f"'{filename}' はGitに追跡されていません。")
+        print(f"'{filename}'\tUNCOMMIITTED")
         return True
 
     uncommitted = run_git_command(['status', '--porcelain', '--', filename])
     if uncommitted:
-        print(f"'{filename}' には未コミットの変更があります。")
+        print(f"'{filename}'\tUNCOMMITTED")
         return True
 
     unpushed_commits = run_git_command(['log', f'{remote_branch}..HEAD', '--', filename])
     if unpushed_commits:
-        print(f"'{filename}' はコミットされていますが、まだGitHubにpushされていません。")
+        print(f"{filename}\tUNPUSHED")
     else:
-        print(f"'{filename}' はGitHubにpush済みです。")
+        print(f"{filename}\tPUSHED")
     return True
 
 if __name__ == '__main__':
