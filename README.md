@@ -19,7 +19,7 @@ $ chmod +x unpush
 ```
 
 ## 使用方法
-- `README.md`を確認したいとき
+- README.mdを確認したいとき
 ```bash
 $ echo "README.md" |./unpush
 'README.md' PUSHED
@@ -64,7 +64,7 @@ $ echo $?
 | 未コミットの変更あり | `UNCOMMITTED` | `README.md\tUNCOMMITTED` |
 | Git未追跡 | `UNTRACKED` | `temp.txt\tUNTRACKED` |
 
-エラー発生時は標準エラー出力へエラーメッセージを出力し、終了コード `1` で終了します。
+エラー発生時は標準エラー出力へエラーメッセージを出力し、終了コード1 で終了します。
 
 ## 必要なソフトウェア
 - Python
