@@ -2,7 +2,8 @@
 [![test](https://github.com/ginta-create/robosys2026/actions/workflows/test.yml/badge.svg)](https://github.com/ginta-create/robosys2026/actions/workflows/test.yml)
 
 ## 概要
-標準入力からファイル名を受け取り、各ファイルがGitHubにpush済みかどうかを確認するコマンドです。
+## 概要
+`ls` や `find` などの出力をパイプで受け取り、各ファイルがGitHubにpush済みかどうかを一覧で確認するコマンドです。
 
 ## 使用準備
 - リポジトリをクローン
