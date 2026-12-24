@@ -53,14 +53,14 @@ $ echo "not_exist.txt" | ./unpush
 
 ## 出力形式
 
-標準出力には、各ファイルごとに `<ファイル名>\t<状態>` の形式で1行ずつ出力します（`\t` はタブ文字）。
+標準出力には、各ファイルごとにファイル名と状態をタブ区切りで1行ずつ出力します。
 
 | 状態 | 出力される状態コード | 出力例 |
 | :--- | :--- | :--- |
-| push済み | PUSHED | README.md\tPUSHED |
-| コミット済み・未push | UNPUSHED | README.md\tUNPUSHED |
-| 未コミットの変更あり | UNCOMMITTED | README.md\tUNCOMMITTED |
-| Git未追跡 | UNTRACKED | temp.txt\tUNTRACKED |
+| push済み | `PUSHED` | `README.md PUSHED` |
+| コミット済み・未push | `UNPUSHED` | `README.md UNPUSHED` |
+| 未コミットの変更あり | `UNCOMMITTED` | `README.md UNCOMMITTED` |
+| Git未追跡 | `UNTRACKED` | `temp.txt UNTRACKED` |
 
 エラー発生時は標準エラー出力へエラーメッセージを出力し、終了コード1で終了します。
 
