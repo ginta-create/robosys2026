@@ -20,11 +20,12 @@ def run_git_command(args):
     except subprocess.CalledProcessError:
         return None
     except FileNotFoundError:
-        print("エラー:git コマンドが見つかりません。", file=sys.stderr)
+        print("エラー: git コマンドが見つかりません。", file=sys.stderr)
         sys.exit(1)
 
+
 def get_remote_branch():
-    branch = run_git_command(['rev-parse','--abbrev-ref', 'HEAD'])
+    branch = run_git_command(['rev-parse', '--abbrev-ref', 'HEAD'])
     if not branch or branch == 'HEAD':
         print("エラー: 現在のブランチを取得できません。", file=sys.stderr)
         sys.exit(1)
@@ -32,10 +33,11 @@ def get_remote_branch():
     remote_branch = f"origin/{branch}"
     remote_exists = run_git_command(['rev-parse', '--verify', remote_branch])
     if not remote_exists:
-        print(f"エラー:リモートブランチ '{remote_branch}が見つかりません。", file=sys.stderr)
+        print(f"エラー: リモートブランチ '{remote_branch}' が見つかりません。", file=sys.stderr)
         sys.exit(1)
 
     return remote_branch
+
 
 def check_file_status(filename, remote_branch):
     tracked = run_git_command(['ls-files', '--', filename])
@@ -57,6 +59,7 @@ def check_file_status(filename, remote_branch):
     else:
         print(f"{filename}\tPUSHED")
     return True
+
 
 if __name__ == '__main__':
     lines = [line.strip() for line in sys.stdin.read().splitlines() if line.strip()]
