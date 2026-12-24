@@ -39,7 +39,7 @@ $ rm temp.txt
 
 ```bash
 $ touch temp.txt
-$ ls \vare{} ./unpush \vert{} grep 'UNTRACKED$' | cut -f1
+$ ls | ./unpush | grep 'UNTRACKED$' | cut -f1
 temp.txt
 $ rm temp.txt
 ```
@@ -62,7 +62,7 @@ $ echo "not_exist.txt" | ./unpush
 | 未コミットの変更あり | UNCOMMITTED | README.md\tUNCOMMITTED |
 | Git未追跡 | UNTRACKED | temp.txt\tUNTRACKED |
 
-エラー発生時は標準エラー出力へエラーメッセージを出力し、終了コード1 で終了します。
+エラー発生時は標準エラー出力へエラーメッセージを出力し、終了コード1で終了します。
 
 ## 必要なソフトウェア
 - Python
