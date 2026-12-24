@@ -22,7 +22,7 @@ $ chmod +x unpush
 - README.mdを確認したいとき
 ```bash
 $ echo "README.md" |./unpush
-'README.md' PUSHED
+README.md PUSHED
 ```
 
 - 複数ファイルをまとめて確認するとき
@@ -30,8 +30,8 @@ $ echo "README.md" |./unpush
 ```bash
 $ touch temp.txt
 $ printf "README.md\ntemp.txt\n" | ./unpush
-README.md	PUSHED
-temp.txt	UNTRACKED
+README.md PUSHED
+temp.txt UNTRACKED
 $ rm temp.txt
 ```
 
@@ -39,7 +39,7 @@ $ rm temp.txt
 
 ```bash
 $ touch temp.txt
-$ ls | ./unpush | grep 'UNTRACKED$' | cut -f1
+$ ls \vare{} ./unpush \vert{} grep 'UNTRACKED$' | cut -f1
 temp.txt
 $ rm temp.txt
 ```
@@ -49,8 +49,6 @@ $ rm temp.txt
 ```bash
 $ echo "not_exist.txt" | ./unpush
 エラー: ファイル 'not_exist.txt' が見つかりません。
-$ echo $?
-1
 ```
 
 ## 出力形式
@@ -59,10 +57,10 @@ $ echo $?
 
 | 状態 | 出力される状態コード | 出力例 |
 | :--- | :--- | :--- |
-| push済み | `PUSHED` | `README.md\tPUSHED` |
-| コミット済み・未push | `UNPUSHED` | `README.md\tUNPUSHED` |
-| 未コミットの変更あり | `UNCOMMITTED` | `README.md\tUNCOMMITTED` |
-| Git未追跡 | `UNTRACKED` | `temp.txt\tUNTRACKED` |
+| push済み | PUSHED | README.md\tPUSHED |
+| コミット済み・未push | UNPUSHED | README.md\tUNPUSHED |
+| 未コミットの変更あり | UNCOMMITTED | README.md\tUNCOMMITTED |
+| Git未追跡 | UNTRACKED | temp.txt\tUNTRACKED |
 
 エラー発生時は標準エラー出力へエラーメッセージを出力し、終了コード1 で終了します。
 
